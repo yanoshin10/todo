@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ブラウザだけで動くシンプルな TODO アプリ">
+  <title>TODO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/todo-core.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">TODO</h1>
+      <time class="app-date" id="today"></time>
+    </header>
+
+    <form class="new-todo" id="new-todo-form" autocomplete="off">
+      <input class="new-todo-title" id="new-todo-title" type="text" maxlength="200"
+             placeholder="やることを入力して Enter" aria-label="新しいタスク" autofocus>
+      <input class="date-input" id="new-todo-due" type="date"
+             aria-label="期限（任意）" title="期限（任意）">
+      <button class="btn btn-primary" type="submit">追加</button>
+    </form>
+
+    <section class="panel" aria-label="タスク一覧">
+      <div class="filters" id="filters" role="group" aria-label="表示するタスク">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">すべて <span class="filter-count">0</span></button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">未完了 <span class="filter-count">0</span></button>
+        <button type="button" class="filter" data-filter="completed" aria-pressed="false">完了 <span class="filter-count">0</span></button>
+      </div>
+
+      <ul class="todo-list" id="todo-list"></ul>
+      <p class="empty" id="empty-message" hidden></p>
+
+      <footer class="panel-footer" id="panel-footer" hidden>
+        <div class="progress" id="progress">
+          <span class="progress-track" aria-hidden="true"><span class="progress-bar" id="progress-bar"></span></span>
+          <span class="progress-text" id="progress-text"></span>
+        </div>
+        <button type="button" class="btn btn-quiet-danger" id="clear-completed">完了済みを削除</button>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">
+    <span class="toast-message" id="toast-message"></span>
+    <button type="button" class="toast-action" id="toast-undo">元に戻す</button>
+  </div>
+  <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+
+  <template id="todo-item-template">
+    <li class="todo-item">
+      <input class="todo-toggle" type="checkbox">
+      <div class="todo-body">
+        <span class="todo-title"></span>
+        <time class="todo-due" hidden></time>
+      </div>
+      <div class="todo-actions">
+        <button type="button" class="icon-btn todo-edit" title="編集">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m14.5 5.5 3 3"/></svg>
+        </button>
+        <button type="button" class="icon-btn todo-delete" title="削除">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <template id="todo-edit-template">
+    <li class="todo-item is-editing">
+      <form class="todo-edit-form" autocomplete="off">
+        <input class="edit-title" type="text" maxlength="200" aria-label="タスク名">
+        <input class="date-input edit-due" type="date" aria-label="期限">
+        <div class="edit-actions">
+          <button type="submit" class="btn btn-primary btn-sm edit-save">保存</button>
+          <button type="button" class="btn btn-secondary btn-sm edit-cancel">キャンセル</button>
+        </div>
+      </form>
+    </li>
+  </template>
+</body>
+</html>
